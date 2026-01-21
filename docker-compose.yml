@@ -1,0 +1,17 @@
+# #Alist 要关闭签名 路径-设置-全局-签名所有(v3.440)
+services:
+  autostrm:
+    image: 192.168.31.49:86/autostrm:25.4.24.2
+    container_name: autostrm
+    volumes:
+      - ./config:/opt/autostrm/config  # 冒号左边请修改为你想在主机上保存配置、日志等文件的路径
+      - /mnt/sda1/downloads:/mnt/sda1/downloads #监控下载目录地址/mnt/sda1/downloads:/mnt/sda1/downloads
+      - /mnt/sda1/data/media:/mnt/sda1/data/media #生成strm文件目录地址
+      - /mnt:/mnt #同步目录
+    environment:
+      - PUID=0         # uid
+      - PGID=0          # gid
+      - PERMS=true        # 是否重设/media权限
+      - TZ=Asia/Shanghai  # 时区
+      - UMASK=022         # 权限掩码
+    restart: always
